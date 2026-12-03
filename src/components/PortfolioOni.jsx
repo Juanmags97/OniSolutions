@@ -6,6 +6,7 @@ import imgMolinete from '../assets/portfolio/molinete.webp';
 import imgTurnoFacil from '../assets/portfolio/turnofacil.webp';
 import imgGw from '../assets/portfolio/gw.webp';
 import imgInmobiliaria from '../assets/portfolio/inmobiliaria.webp';
+import imgConejo from '../assets/portfolio/conejo08.webp';
 
 const PROYECTOS = [
   {
@@ -48,6 +49,17 @@ const PROYECTOS = [
   },
   {
     codigo: 'PROJECT_04',
+    kanji: '工房',
+    titulo: 'Conejo.08',
+    categoria: 'Desarrollo Web & Catálogo',
+    descripcion: 'Sitio para una marca de marroquinería artesanal de Salta: catálogo de productos por categoría (mochilas, riñoneras, bolsos, fundas y más), identidad visual propia, animaciones y pedidos directos por WhatsApp.',
+    tags: ['Catálogo', 'Marca Propia', 'WhatsApp', 'Animaciones'],
+    linkText: 'Ver Proyecto // 工房',
+    link: 'https://www.conejo08.com.ar/',
+    imagen: imgConejo,
+  },
+  {
+    codigo: 'PROJECT_05',
     kanji: '開発',
     titulo: 'GW Desarrollos / GW Del Sol',
     categoria: 'Desarrollo Web & Branding',
@@ -58,7 +70,7 @@ const PROYECTOS = [
     imagen: imgGw,
   },
   {
-    codigo: 'PROJECT_05',
+    codigo: 'PROJECT_06',
     kanji: '不動産',
     titulo: 'Plataforma Inmobiliaria & Catalogación',
     categoria: 'Plataforma & Datos',
