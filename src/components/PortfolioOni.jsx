@@ -7,6 +7,7 @@ import imgTurnoFacil from '../assets/portfolio/turnofacil.webp';
 import imgGw from '../assets/portfolio/gw.webp';
 import imgInmobiliaria from '../assets/portfolio/inmobiliaria.webp';
 import imgConejo from '../assets/portfolio/conejo08.webp';
+import imgSalvanoise from '../assets/portfolio/salvanoise.webp';
 
 const PROYECTOS = [
   {
@@ -60,6 +61,17 @@ const PROYECTOS = [
   },
   {
     codigo: 'PROJECT_05',
+    kanji: '映像',
+    titulo: 'Salvanoise',
+    categoria: 'Portfolio Web · Video',
+    descripcion: 'Portfolio para un editor de video de Salta que trabaja de forma remota: galería de trabajos para YouTube y redes, cortometrajes, versión en inglés y español, y contacto directo para nuevos clientes.',
+    tags: ['Portfolio', 'Video', 'Bilingüe', 'Remoto'],
+    linkText: 'Ver Proyecto // 映像',
+    link: 'https://salvanoise.com/',
+    imagen: imgSalvanoise,
+  },
+  {
+    codigo: 'PROJECT_06',
     kanji: '開発',
     titulo: 'GW Desarrollos / GW Del Sol',
     categoria: 'Desarrollo Web & Branding',
@@ -70,7 +82,7 @@ const PROYECTOS = [
     imagen: imgGw,
   },
   {
-    codigo: 'PROJECT_06',
+    codigo: 'PROJECT_07',
     kanji: '不動産',
     titulo: 'Plataforma Inmobiliaria & Catalogación',
     categoria: 'Plataforma & Datos',
