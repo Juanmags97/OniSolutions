@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import logoOni from '../assets/OniNav.png';
+import logoOni from '../assets/OniNav.webp';
 import { whatsappUrl } from '../contacto';
 
 const NAV_ITEMS = [
   ['01', 'サービス', 'Servicios', '#servicios'],
   ['02', 'アプリ', 'Apps', '#apps-moviles'],
-  ['03', '概要', 'Nosotros', '#about'],
-  ['04', '実績', 'Portfolio', '#portfolio'],
+  ['03', '実績', 'Portfolio', '#portfolio'],
+  ['04', '料金', 'Precios', '#precios'],
+  ['05', '質問', 'Preguntas', '#preguntas'],
 ];
 
 export default function NavbarOni() {
@@ -32,8 +33,9 @@ export default function NavbarOni() {
 
         <div className="hidden lg:flex items-center gap-5 xl:gap-7 text-[10px] xl:text-xs uppercase tracking-widest font-mono text-neutral-400">
           {NAV_ITEMS.map(([number, japanese, text, href]) => (
-            <a key={href} href={href} className="hover:text-purple-400 transition-colors whitespace-nowrap">
-              <span className="text-purple-500">// {number}.</span> {japanese} ({text})
+            <a key={href} href={href} className="group relative py-1 hover:text-purple-300 transition-colors whitespace-nowrap">
+              <span className="text-purple-500">// {number}.</span> <span className="hidden 2xl:inline">{japanese} </span>{text}
+              <span className="absolute left-0 right-0 -bottom-0.5 h-px origin-left scale-x-0 group-hover:scale-x-100 bg-gradient-to-r from-purple-500 to-fuchsia-400 transition-transform duration-300" aria-hidden="true" />
             </a>
           ))}
           <a

@@ -34,7 +34,7 @@ export const TEMAS = [
     etiqueta: '💰 Precios',
     palabras: ['precio', 'precios', 'costo', 'cuesta', 'sale', 'salen', 'cobran', 'presupuesto', 'cotizar', 'cotizacion', 'valor', 'plan', 'planes'],
     respuesta:
-      'Te paso un estimado orientativo (no es un presupuesto):\n🌐 Landing o web institucional: USD 250 a 600\n🛒 Tienda online: desde USD 700\n🤖 Asistente de WhatsApp: instalación USD 100 a 250 + abono desde USD 25/mes\n📱 Apps y sistemas a medida: desde USD 2.500\n\nEl precio real depende de tu proyecto. Para un presupuesto exacto te atiende uno de los socios por WhatsApp, sin compromiso.',
+      'Estos son nuestros precios:\n🌐 Páginas web (landing, institucional o tienda online): desde USD 350, pago único. Mantenimiento opcional: USD 100/mes.\n🩺 Encuadre, para profesionales de la salud: $30.000/mes, sin permanencia (en preventa).\n🏋️ Molinete, para gimnasios: $70.000/mes, sin permanencia (en preventa).\n🤖 Bots de WhatsApp e Instagram, apps y sistemas a medida: se cotizan según tu negocio.\n\nPara un presupuesto exacto te atiende uno de los socios por WhatsApp, sin compromiso.',
     wsp: '¡Hola! Quiero que me coticen mi proyecto. ¿Puedo hablar con una persona?',
   },
   {

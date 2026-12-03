@@ -10,13 +10,28 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
 const ssrDir = path.join(root, 'dist-ssr')
 
-const { render } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
+const { render, FAQ_ITEMS } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href)
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf-8')
 const ROOT_TAG = '<div id="root"></div>'
 if (!template.includes(ROOT_TAG)) throw new Error('No se encontró <div id="root"></div> en dist/index.html')
 
+// Preguntas frecuentes como datos estructurados (FAQPage), salen de src/contenido.js
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_ITEMS.map(({ pregunta, respuesta }) => ({
+    '@type': 'Question',
+    name: pregunta,
+    acceptedAnswer: { '@type': 'Answer', text: respuesta },
+  })),
+}
+const faqTag = `<script type="application/ld+json">${JSON.stringify(faqSchema).replace(/</g, '\\u003c')}</script>`
+
 const html = render()
-fs.writeFileSync(path.join(dist, 'index.html'), template.replace(ROOT_TAG, `<div id="root">${html}</div>`))
+fs.writeFileSync(
+  path.join(dist, 'index.html'),
+  template.replace('</head>', `  ${faqTag}\n  </head>`).replace(ROOT_TAG, `<div id="root">${html}</div>`),
+)
 
 const hoy = new Date().toISOString().slice(0, 10)
 fs.writeFileSync(

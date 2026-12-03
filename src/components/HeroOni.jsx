@@ -1,5 +1,5 @@
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion';
-import logoOni from '../assets/OniFinal.png';
+import logoOni from '../assets/OniFinal.webp';
 import { whatsappUrl, MENSAJES_WSP } from '../contacto';
 import Scramble from './fx/Scramble';
 import CountUp from './fx/CountUp';

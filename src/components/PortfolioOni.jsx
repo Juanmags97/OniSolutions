@@ -1,6 +1,11 @@
 import { motion } from 'framer-motion';
 import TiltCard from './fx/TiltCard';
 import Scramble from './fx/Scramble';
+import imgEncuadre from '../assets/portfolio/encuadre.webp';
+import imgMolinete from '../assets/portfolio/molinete.webp';
+import imgTurnoFacil from '../assets/portfolio/turnofacil.webp';
+import imgGw from '../assets/portfolio/gw.webp';
+import imgInmobiliaria from '../assets/portfolio/inmobiliaria.webp';
 
 const PROYECTOS = [
   {
@@ -12,6 +17,8 @@ const PROYECTOS = [
     descripcion: 'App de gestión para profesionales de la salud que atienden por su cuenta: turnos, plus pendientes, planilla para obras sociales y recordatorios automáticos por WhatsApp. Landing con demo interactiva de la app.',
     tags: ['SaaS', 'Salud', 'WhatsApp', 'Demo Interactiva'],
     linkText: 'Ver Proyecto // 診療',
+    imagen: imgEncuadre,
+    estado: 'Preventa',
     link: 'https://encuadre.onisolutions.com.ar/',
   },
   {
@@ -23,6 +30,8 @@ const PROYECTOS = [
     descripcion: 'App para gimnasios: entrada con QR, control de cuotas y morosos, link de pago por Mercado Pago, clases con cupo y asistente de WhatsApp que atiende a los socios las 24 horas.',
     tags: ['SaaS', 'Gimnasios', 'QR', 'Pagos'],
     linkText: 'Ver Proyecto // 鍛錬',
+    imagen: imgMolinete,
+    estado: 'Preventa',
     link: 'https://molinete.onisolutions.com.ar/',
   },
   {
@@ -34,6 +43,7 @@ const PROYECTOS = [
     descripcion: 'App de reservas online para negocios que trabajan con turnos: link de reserva propio, agenda sin superposiciones, cobro de seña y recordatorios automáticos a los clientes. Plan gratis y plan Pro.',
     tags: ['SaaS', 'Reservas', 'Agenda', 'Recordatorios'],
     linkText: 'Ver Proyecto // 予約',
+    imagen: imgTurnoFacil,
     link: 'https://turnosfacil.netlify.app/',
   },
   {
@@ -44,7 +54,8 @@ const PROYECTOS = [
     descripcion: 'Plataforma institucional responsiva con experiencia multilenguaje, contenido audiovisual, dossier digital y conexión directa de solicitudes comerciales.',
     tags: ['Web Institucional', 'Multilenguaje', 'Contenido Digital', 'Integraciones'],
     linkText: 'Ver Proyecto // 公式サイト',
-    link: 'https://gwdesarrollos.com.py/'
+    link: 'https://gwdesarrollos.com.py/',
+    imagen: imgGw,
   },
   {
     codigo: 'PROJECT_05',
@@ -55,6 +66,7 @@ const PROYECTOS = [
     tags: ['Catálogo', 'Filtros', 'Base de Datos', 'Panel de Gestión'],
     linkText: 'Ver Proyecto // 詳細',
     link: 'https://juanmags97.github.io/web-inmobiliaria/',
+    imagen: imgInmobiliaria,
   },
 ];
 
@@ -98,6 +110,36 @@ export default function PortfolioOni() {
                 {proyecto.kanji}
               </span>
 
+              {proyecto.imagen && (
+                <a
+                  href={proyecto.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  className="relative z-10 block -mx-8 -mt-8 mb-7 rounded-t-2xl overflow-hidden border-b border-purple-500/20 bg-[#08080C]"
+                >
+                  <span className="flex items-center gap-1.5 px-4 h-7 bg-[#0D0B12] border-b border-purple-500/15">
+                    <span className="w-2 h-2 rounded-full bg-fuchsia-400/60" />
+                    <span className="w-2 h-2 rounded-full bg-purple-400/40" />
+                    <span className="w-2 h-2 rounded-full bg-purple-400/20" />
+                    <span className="ml-3 text-[9px] font-mono text-neutral-500 truncate">{proyecto.link.replace(/^https?:\/\//, '').replace(/\/$/, '')}</span>
+                  </span>
+                  <span className="block aspect-[16/8] overflow-hidden">
+                    <img
+                      src={proyecto.imagen}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      width="960"
+                      height="455"
+                      className="w-full h-full object-cover object-top scale-100 group-hover:scale-[1.06] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                    />
+                  </span>
+                  <span className="absolute inset-0 top-7 bg-gradient-to-t from-[#120F1D] via-transparent to-transparent opacity-80 pointer-events-none" />
+                </a>
+              )}
+
               <div className="space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pr-8">
                   <span className="flex items-center gap-2">
@@ -105,6 +147,11 @@ export default function PortfolioOni() {
                     {proyecto.propio && (
                       <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 px-2 py-0.5 rounded">
                         Producto Oni
+                      </span>
+                    )}
+                    {proyecto.estado && (
+                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-amber-300 border border-amber-300/40 bg-amber-300/10 px-2 py-0.5 rounded">
+                        {proyecto.estado}
                       </span>
                     )}
                   </span>

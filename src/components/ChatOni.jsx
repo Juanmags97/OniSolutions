@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { whatsappUrl, INSTAGRAM_URL } from '../contacto';
 import { SALUDO, TEMAS, RESPUESTA_LIBRE, wspLibre, detectarTema } from '../chatContenido';
-import logoOni from '../assets/OniNav.png';
+import logoOni from '../assets/OniNav.webp';
 
 const CLAVE_AVISO = 'oni-chat-aviso-visto';
 

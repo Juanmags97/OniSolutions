@@ -1,4 +1,4 @@
-import logoOni from '../assets/OniNav.png';
+import logoOni from '../assets/OniNav.webp';
 import { whatsappUrl, INSTAGRAM_URL, FACEBOOK_URL, GOOGLE_RESENA_URL } from '../contacto';
 
 const SERVICIOS = [
@@ -6,6 +6,8 @@ const SERVICIOS = [
   ['Plataformas & Datos', '#servicios'],
   ['IA & Automatización', '#servicios'],
   ['Aplicaciones Móviles', '#apps-moviles'],
+  ['Precios', '#precios'],
+  ['Preguntas frecuentes', '#preguntas'],
 ];
 
 export default function FooterOni() {
@@ -73,6 +75,12 @@ export default function FooterOni() {
             className="flex items-center gap-2 mt-3 text-sm text-white hover:text-purple-300 transition-colors"
           >
             <i className="fa-brands fa-google text-base text-purple-400" aria-hidden="true"></i> Dejanos tu reseña
+          </a>
+          <a
+            href="mailto:ventas@onisolutions.com.ar"
+            className="flex items-center gap-2 mt-3 text-sm text-white hover:text-purple-300 transition-colors"
+          >
+            <i className="fa-solid fa-envelope text-base text-purple-400" aria-hidden="true"></i> ventas@onisolutions.com.ar
           </a>
           <p className="mt-4 text-[10px] font-mono uppercase tracking-wider text-neutral-600">Salta · Argentina</p>
         </div>
