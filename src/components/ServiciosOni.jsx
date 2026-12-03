@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import TiltCard from './fx/TiltCard';
+import Scramble from './fx/Scramble';
 
 const SERVICIOS = [
   {
@@ -52,7 +54,7 @@ export default function ServiciosOni() {
             // サービス Soluciones Digitales
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white [font-family:'Orbitron',sans-serif]">
-            Especialidades & <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400">Servicios</span>
+            <Scramble text="Especialidades &" onView /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400"><Scramble text="Servicios" onView delay={300} /></span>
           </h2>
           <p className="text-neutral-400 text-sm leading-relaxed">
             Combinamos estrategia, diseño y desarrollo para crear soluciones digitales que simplifican procesos, conectan con las personas y acompañan el crecimiento de tu negocio.
@@ -63,12 +65,14 @@ export default function ServiciosOni() {
           {SERVICIOS.map((item, i) => (
             <motion.article
               key={item.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              whileHover={{ y: -6 }}
-              className={`group relative bg-[#120F1D]/80 border p-8 rounded-2xl backdrop-blur-xl hover:shadow-[0_0_30px_rgba(157,78,221,0.2)] transition-all duration-300 flex flex-col justify-between min-h-[360px] ${
+              initial={{ opacity: 0, y: 40, rotateX: 12 }}
+              whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              style={{ transformPerspective: 1000 }}
+            >
+            <TiltCard
+              className={`group bg-[#120F1D]/80 border p-8 rounded-2xl hover:shadow-[0_18px_50px_rgba(157,78,221,0.25)] transition-[border-color,box-shadow] duration-300 flex flex-col justify-between min-h-[360px] ${
                 item.destacado ? 'border-purple-500/50 hover:border-fuchsia-400/80' : 'border-purple-500/20 hover:border-purple-500/60'
               }`}
             >
@@ -84,7 +88,7 @@ export default function ServiciosOni() {
 
               <div>
                 <div className="flex items-center justify-between mb-6">
-                  <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 group-hover:bg-purple-600 group-hover:text-white transition-all duration-300">
+                  <div className="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 text-xl group-hover:scale-110 group-hover:-rotate-6 group-hover:bg-purple-600 group-hover:text-white group-hover:shadow-[0_8px_24px_rgba(157,78,221,0.6)] transition-all duration-300">
                     <i className={`fa-solid ${item.icono}`} aria-hidden="true"></i>
                   </div>
                   <span className="text-xs font-mono text-purple-400/60 font-bold tracking-widest">{item.id}</span>
@@ -113,6 +117,7 @@ export default function ServiciosOni() {
                   </a>
                 )}
               </div>
+            </TiltCard>
             </motion.article>
           ))}
         </div>

@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import TiltCard from './fx/TiltCard';
+import Scramble from './fx/Scramble';
 
 const PROYECTOS = [
   {
@@ -71,7 +73,7 @@ export default function PortfolioOni() {
               // 実績 Portfolio & Case Studies
             </span>
             <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mt-4 [font-family:'Orbitron',sans-serif]">
-              Trabajos <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400">Recientes</span>
+              <Scramble text="Trabajos" onView /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400"><Scramble text="Recientes" onView delay={250} /></span>
             </h2>
           </div>
           <p className="text-neutral-400 text-xs sm:text-sm max-w-md leading-relaxed">
@@ -83,13 +85,16 @@ export default function PortfolioOni() {
           {PROYECTOS.map((proyecto, index) => (
             <motion.article
               key={proyecto.codigo}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              className="group relative bg-[#120F1D] border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/50 hover:shadow-[0_0_35px_rgba(157,78,221,0.15)] transition-all duration-300 flex flex-col justify-between"
+              initial={{ opacity: 0, y: 40, filter: 'blur(10px)' }}
+              whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.8, delay: (index % 2) * 0.12, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="absolute top-4 right-6 text-2xl font-bold text-purple-500/10 [font-family:'Noto_Sans_JP',sans-serif]">
+            <TiltCard
+              max={5}
+              className="group bg-[#120F1D] border border-purple-500/20 rounded-2xl p-8 hover:border-purple-500/50 hover:shadow-[0_18px_50px_rgba(157,78,221,0.22)] flex flex-col justify-between"
+            >
+              <span className="absolute top-4 right-6 text-2xl font-bold text-purple-500/10 group-hover:text-fuchsia-400/40 group-hover:scale-125 transition-[color,transform] duration-500 [font-family:'Noto_Sans_JP',sans-serif]">
                 {proyecto.kanji}
               </span>
 
@@ -134,6 +139,7 @@ export default function PortfolioOni() {
                   <span className="text-xs font-mono text-neutral-500">Caso de estudio</span>
                 )}
               </div>
+            </TiltCard>
             </motion.article>
           ))}
         </div>

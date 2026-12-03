@@ -41,7 +41,166 @@ button:focus-visible {
   background: #9D4EDD;
 }
 
+/* ───── Efectos (animaciones llamativas) ───── */
+
+/* Kanji 鬼 del inicio: se "enciende" como un cartel de neón y después respira */
+.fx-neon-kanji {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(192, 126, 255, 0.3);
+  text-shadow: 0 0 80px rgba(157, 78, 221, 0.35);
+  animation:
+    fx-neon-ignite 1.8s steps(1, end) both,
+    fx-neon-breathe 6s 1.8s ease-in-out infinite;
+}
+
+@keyframes fx-neon-ignite {
+  0% { opacity: 0; }
+  8% { opacity: 0.9; }
+  11% { opacity: 0.05; }
+  19% { opacity: 0.7; }
+  22% { opacity: 0; }
+  36% { opacity: 1; }
+  39% { opacity: 0.25; }
+  48%, 100% { opacity: 1; }
+}
+
+@keyframes fx-neon-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}
+
+/* Línea de escaneo dentro del recuadro de la máscara */
+.fx-scan {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 5rem;
+  background: linear-gradient(to bottom, transparent, rgba(192, 126, 255, 0.14) 70%, rgba(232, 121, 249, 0.5) 94%, transparent);
+  animation: fx-scan 4.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  pointer-events: none;
+  z-index: 20;
+}
+
+@keyframes fx-scan {
+  0% { transform: translateY(-5rem); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(26rem); opacity: 0; }
+}
+
+/* Destello que cruza el botón al pasar el mouse */
+.fx-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.fx-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.fx-shine:hover::after,
+.fx-shine:focus-visible::after {
+  transform: translateX(120%);
+}
+
+/* Tarjetas con inclinación 3D + brillo bajo el cursor */
+.fx-tilt {
+  perspective: 1100px;
+}
+
+.fx-tilt-inner {
+  position: relative;
+  transform: rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg));
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.fx-tilt:hover .fx-tilt-inner {
+  transition:
+    transform 0.15s ease-out,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease;
+  will-change: transform;
+}
+
+.fx-spot {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(192, 126, 255, 0.14), transparent 45%);
+}
+
+.fx-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(232, 121, 249, 0.95), transparent 65%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.fx-tilt:hover .fx-spot {
+  opacity: 1;
+}
+
+/* Cintas que corren */
+.fx-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fx-marquee 45s linear infinite;
+}
+
+.fx-marquee-reverse .fx-marquee-track {
+  animation-direction: reverse;
+  animation-duration: 55s;
+}
+
+.fx-marquee:hover .fx-marquee-track,
+.fx-marquee[data-off] .fx-marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes fx-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.fx-outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(192, 126, 255, 0.55);
+}
+
+::selection {
+  background: #9d4edd;
+  color: #fff;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .fx-tilt-inner {
+    transform: none !important;
+  }
+
+  .fx-scan,
+  .fx-shine::after {
+    display: none;
+  }
+
   html {
     scroll-behavior: auto;
   }

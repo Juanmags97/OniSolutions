@@ -1,4 +1,6 @@
 import { motion } from 'framer-motion';
+import CountUp from './fx/CountUp';
+import Scramble from './fx/Scramble';
 
 const CAPACIDADES = [
   { nombre: 'Web & Commerce', categoria: 'Experiencias Digitales', kanji: 'WEB' },
@@ -30,7 +32,7 @@ export default function SobreMiOni() {
           </span>
 
           <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight [font-family:'Orbitron',sans-serif]">
-            Pasión por crear, <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400">Visión sin Límites</span>
+            <Scramble text="Pasión por crear," onView /> <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-fuchsia-400"><Scramble text="Visión sin Límites" onView delay={300} /></span>
           </h2>
 
           <p className="text-neutral-400 text-sm sm:text-base leading-relaxed">
@@ -47,7 +49,7 @@ export default function SobreMiOni() {
 
           <div className="pt-4 flex items-center gap-6">
             <div className="border-l-2 border-purple-500 pl-4">
-              <span className="block text-2xl font-extrabold text-white [font-family:'Orbitron',sans-serif]">100%</span>
+              <CountUp to={100} suffix="%" className="block text-2xl font-extrabold text-white tabular-nums [font-family:'Orbitron',sans-serif]" />
               <span className="text-xs font-mono text-neutral-400">Compromiso y Dedicación</span>
             </div>
             <div className="border-l-2 border-fuchsia-500 pl-4">
@@ -70,12 +72,19 @@ export default function SobreMiOni() {
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {CAPACIDADES.map((capacidad) => (
-              <div key={capacidad.kanji} className="relative bg-[#0A0A0E] border border-purple-500/20 p-4 rounded-xl hover:border-purple-500/50 transition-colors group">
-                <span className="absolute top-2 right-3 text-[9px] font-mono text-purple-500/30 font-bold">[{capacidad.kanji}]</span>
+            {CAPACIDADES.map((capacidad, index) => (
+              <motion.div
+                key={capacidad.kanji}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.2 + index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                className="relative bg-[#0A0A0E] border border-purple-500/20 p-4 rounded-xl hover:border-purple-500/60 hover:bg-purple-950/30 hover:shadow-[0_10px_30px_rgba(157,78,221,0.2)] transition-[border-color,background-color,box-shadow] duration-300 group"
+              >
+                <span className="absolute top-2 right-3 text-[9px] font-mono text-purple-500/30 group-hover:text-fuchsia-400 font-bold transition-colors">[{capacidad.kanji}]</span>
                 <span className="text-[10px] font-mono text-fuchsia-400 uppercase block mb-1">{capacidad.categoria}</span>
                 <span className="text-sm font-bold text-white group-hover:text-purple-300 transition-colors">{capacidad.nombre}</span>
-              </div>
+              </motion.div>
             ))}
           </div>
 
