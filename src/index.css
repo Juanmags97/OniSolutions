@@ -172,6 +172,10 @@ button:focus-visible {
   animation-duration: 55s;
 }
 
+.fx-marquee-slow {
+  animation-duration: 70s;
+}
+
 .fx-marquee:hover .fx-marquee-track,
 .fx-marquee[data-off] .fx-marquee-track {
   animation-play-state: paused;

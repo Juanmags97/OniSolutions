@@ -4,6 +4,7 @@ import { whatsappUrl, MENSAJES_WSP } from '../contacto';
 import Scramble from './fx/Scramble';
 import CountUp from './fx/CountUp';
 import Magnetic from './fx/Magnetic';
+import { SelloGoogle } from './ResenasOni';
 
 const SPRING = { stiffness: 90, damping: 18, mass: 0.6 };
 
@@ -112,7 +113,16 @@ export default function HeroOni() {
             </Magnetic>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xl mx-auto lg:mx-0 pt-4">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="flex justify-center lg:justify-start"
+          >
+            <SelloGoogle />
+          </motion.div>
+
+          <div className="grid grid-cols-3 gap-2 sm:gap-3 w-full max-w-xl mx-auto lg:mx-0 pt-2">
             {[
               [<CountUp key="a" to={4} pad={2} />, 'Líneas de servicio'],
               [<CountUp key="b" to={360} suffix="°" duration={1.8} />, 'Visión de producto'],

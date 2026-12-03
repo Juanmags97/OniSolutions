@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { PASOS, GARANTIAS, TESTIMONIOS } from '../contenido';
-import { GOOGLE_RESENA_URL } from '../contacto';
+import { PASOS, GARANTIAS } from '../contenido';
 import Scramble from './fx/Scramble';
 
 export default function ProcesoOni() {
@@ -74,39 +73,6 @@ export default function ProcesoOni() {
             ))}
           </ol>
 
-          {TESTIMONIOS.length > 0 ? (
-            <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {TESTIMONIOS.map((t) => (
-                <figure key={t.nombre} className="p-6 rounded-2xl border border-purple-500/20 bg-[#120F1D]">
-                  <blockquote className="text-sm leading-relaxed text-neutral-200">“{t.texto}”</blockquote>
-                  <figcaption className="mt-4 text-xs text-neutral-400">
-                    <strong className="text-white">{t.nombre}</strong> · {t.rubro}
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          ) : (
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="mt-16 p-6 sm:p-8 rounded-2xl border border-purple-500/30 bg-gradient-to-br from-purple-950/40 to-[#120F1D] flex flex-col sm:flex-row sm:items-center gap-5 justify-between"
-            >
-              <div>
-                <strong className="block text-base font-bold [font-family:'Orbitron',sans-serif]">¿Ya trabajaste con nosotros?</strong>
-                <p className="mt-2 text-sm text-neutral-400">Tu opinión ayuda a otros negocios a conocernos. Te lleva un minuto.</p>
-              </div>
-              <a
-                href={GOOGLE_RESENA_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="fx-shine shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-purple-400/50 text-xs font-bold uppercase tracking-widest text-purple-200 hover:bg-purple-600 hover:text-white hover:border-purple-600 transition-colors [font-family:'Orbitron',sans-serif]"
-              >
-                <i className="fa-brands fa-google" aria-hidden="true"></i> Dejar reseña
-              </a>
-            </motion.div>
-          )}
         </div>
       </div>
     </section>

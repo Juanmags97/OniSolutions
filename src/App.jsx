@@ -5,6 +5,7 @@ import MarqueeOni from './components/MarqueeOni';
 import ServiciosOni from './components/ServiciosOni';
 import MobileAppsOni from './components/MobileAppsOni';
 import PortfolioOni from './components/PortfolioOni';
+import ResenasOni from './components/ResenasOni';
 import PreciosOni from './components/PreciosOni';
 import ProcesoOni from './components/ProcesoOni';
 import SobreMi from './components/SobreMiOni.jsx';
@@ -32,6 +33,7 @@ export default function App() {
           <ServiciosOni />
           <MobileAppsOni />
           <PortfolioOni />
+          <ResenasOni />
           <PreciosOni />
           <ProcesoOni />
           <SobreMi />

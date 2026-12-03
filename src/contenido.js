@@ -91,10 +91,26 @@ export const GARANTIAS = [
   ['fa-robot', 'Lo usamos nosotros', 'El bot que te atiende en nuestro WhatsApp es el mismo que te vendemos.'],
 ];
 
-// Testimonios reales de clientes. Agregar solo con permiso del cliente.
-// Formato: { nombre: 'Nombre Apellido', rubro: 'Negocio · Ciudad', texto: 'Lo que dijo.' }
-// Mientras esté vacío, la sección muestra la invitación a dejar una reseña en Google.
-export const TESTIMONIOS = [];
+// Perfil de Google de Oni. Se actualiza A MANO mirando el perfil (Google Maps → Oni Solutions).
+export const GOOGLE = {
+  nota: '5,0',
+  total: 16,
+  url: 'https://g.page/r/CU9pqb7ewbbVEAI',
+  actualizado: '3 de diciembre de 2026',
+};
+
+// Reseñas públicas reales copiadas del perfil de Google (todas de 5 estrellas), solo con la puntuación corregida.
+// No inventar reseñas ni cambiar lo que dicen.
+export const TESTIMONIOS = [
+  { nombre: 'Micaela R', texto: 'Muy recomendables, todo funciona muy bien y lo hacen en tiempo y forma.' },
+  { nombre: 'Agustín Dalvit', texto: '¡Excelente servicio! Trabajan muy bien y saben mucho 🙌🏻' },
+  { nombre: 'Lucas Martinez', texto: 'Me ayudó muchísimo, más que recomendadísimo 🙌🏼' },
+  { nombre: 'Nahuel A. Salva', texto: 'Excellent service! Helped me upgrade my portfolio tremendously. Highly recommended!' },
+  { nombre: 'Paula Agüero', texto: '¡Excelente servicio y atención!' },
+  { nombre: 'Camila Nasello', texto: '¡Excelente servicio! Súper recompensado.' },
+  { nombre: 'Franco Acosta', texto: '10/10, buen laburo.' },
+  { nombre: 'Franco Correa', texto: 'Excelente servicio.' },
+];
 
 export const FAQ_ITEMS = [
   {

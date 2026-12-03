@@ -4,8 +4,9 @@ import { StrictMode } from 'react'
 import { renderToString } from 'react-dom/server'
 import App from './App.jsx'
 
+/* eslint-disable react-refresh/only-export-components -- este archivo solo se usa en el build, no en el navegador */
+
 // Lo usa scripts/prerender.js para armar el FAQPage (datos estructurados para Google)
-// eslint-disable-next-line react-refresh/only-export-components -- este archivo solo se usa en el build
 export { FAQ_ITEMS } from './contenido.js'
 
 export function render() {
