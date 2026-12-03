@@ -4,6 +4,7 @@ import { whatsappUrl, MENSAJES_WSP } from '../contacto';
 import TiltCard from './fx/TiltCard';
 import Scramble from './fx/Scramble';
 import Magnetic from './fx/Magnetic';
+import PhoneAppDemo from './fx/PhoneAppDemo';
 
 const ETIQUETAS = [
   ['iOS // 01', 'left-0 sm:left-8 top-28', 0],
@@ -121,33 +122,8 @@ export default function MobileAppsOni() {
               className="relative w-[270px] h-[500px] rounded-[2.8rem] border border-purple-400/30 bg-[#08080C] p-2 shadow-[0_30px_80px_rgba(157,78,221,0.35)]"
             >
               <div className="relative h-full rounded-[2.35rem] overflow-hidden border border-purple-500/20 bg-[#0A0A0E]">
-                <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-6 rounded-full bg-black z-20" />
-                <div className="absolute -top-16 -right-20 w-64 h-64 rounded-full bg-purple-600/20 blur-[70px]" />
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:2rem_2rem]" />
-
-                <div className="relative z-10 h-full p-7 pt-12 flex flex-col">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs tracking-wider [font-family:'Orbitron',sans-serif]">ONI<span className="text-purple-400">//APP</span></span>
-                    <span className="w-2 h-2 rounded-full bg-fuchsia-400 shadow-[0_0_10px_#e879f9]" />
-                  </div>
-
-                  <div className="mt-16">
-                    <span className="text-[8px] font-mono uppercase tracking-widest text-purple-400">Mobile Product // 04</span>
-                    <h3 className="mt-4 text-3xl font-black leading-[1.05] [font-family:'Orbitron',sans-serif]">TODO LO QUE IMPORTA, MÁS CERCA.</h3>
-                    <p className="mt-4 text-xs leading-relaxed text-neutral-500">Experiencias simples para decisiones rápidas.</p>
-                  </div>
-
-                  <div className="mt-auto grid grid-cols-2 gap-2">
-                    <div className="p-3 rounded-xl border border-purple-500/20 bg-purple-950/20">
-                      <i className="fa-solid fa-mobile-screen text-purple-400" aria-hidden="true"></i>
-                      <span className="block mt-2 text-[7px] font-mono uppercase tracking-wider text-neutral-400">Experiencia móvil</span>
-                    </div>
-                    <div className="p-3 rounded-xl border border-purple-500/20 bg-purple-950/20">
-                      <i className="fa-solid fa-rocket text-purple-400" aria-hidden="true"></i>
-                      <span className="block mt-2 text-[7px] font-mono uppercase tracking-wider text-neutral-400">Lista para crecer</span>
-                    </div>
-                  </div>
-                </div>
+                <div className="absolute top-2 left-1/2 -translate-x-1/2 w-24 h-6 rounded-full bg-black z-50" />
+                <PhoneAppDemo />
               </div>
             </motion.div>
 
